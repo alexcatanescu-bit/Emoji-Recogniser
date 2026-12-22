@@ -25,3 +25,31 @@ def fingers_up(hand):
 
     # Hand the finished list back
     return up
+
+# Take the list of raised fingers and return the gesture's name
+def gesture_name(up):
+    # Only the thumb is up
+    if up == ["thumb"]:
+        return "thumbs up"
+
+    # Only the index and middle fingers are up
+    if up == ["index", "middle"]:
+        return "peace"
+
+    # Only if the middle finger is up on its own
+    if up == ["middle"]:
+        return "fuck you"
+
+    # if its pointing with the index finger
+    if up == ["index"]:
+        return "pointing"
+
+    if up == ["thumb","index", "middle", "ring", "little" ]:
+        return "palm"
+
+    if up == []:
+        return "fist"
+
+    # Nothing matched, so return empty text
+    return ""
+

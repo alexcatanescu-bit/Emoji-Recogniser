@@ -2,7 +2,8 @@
 import cv2
 import mediapipe as mp
 # Load the function you just wrote
-from rules import fingers_up        
+# Load both of your functions
+from rules import fingers_up, gesture_name     
 
 # Load the hand finder (same as before)
 settings = mp.tasks.vision.HandLandmarkerOptions(
@@ -48,7 +49,10 @@ while True:
             cv2.circle(frame, (x, y), 6, (0, 255, 0), -1)
 
                     # Find which fingers are up, and write their names on the photo
-        names = ", ".join(fingers_up(hand))
+                # Find the raised fingers, then turn them into a gesture name
+                # Show the actual list in the terminal
+        print(fingers_up(hand))
+        names = gesture_name(fingers_up(hand))
         cv2.putText(frame, names, (30, 60), cv2.FONT_HERSHEY_SIMPLEX, 1.2, (0, 255, 0), 3)
 
     # --- NEW PART ENDS ---
