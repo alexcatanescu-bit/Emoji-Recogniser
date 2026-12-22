@@ -3,7 +3,8 @@ import cv2
 import mediapipe as mp
 # Load the function you just wrote
 # Load both of your functions
-from rules import fingers_up, gesture_name     
+from rules import fingers_up, gesture_name   
+from draw import draw_emoji  
 
 # Load the hand finder (same as before)
 settings = mp.tasks.vision.HandLandmarkerOptions(
@@ -51,10 +52,11 @@ while True:
                     # Find which fingers are up, and write their names on the photo
                 # Find the raised fingers, then turn them into a gesture name
                 # Show the actual list in the terminal
-        print(fingers_up(hand))
+                # Find the raised fingers and turn them into an emoji
         names = gesture_name(fingers_up(hand))
-        cv2.putText(frame, names, (30, 60), cv2.FONT_HERSHEY_SIMPLEX, 1.2, (0, 255, 0), 3)
 
+        # Draw the emoji on the photo, and keep the new photo
+        frame = draw_emoji(frame, names)
     # --- NEW PART ENDS ---
 
     # Show it, and stop if Q is pressed

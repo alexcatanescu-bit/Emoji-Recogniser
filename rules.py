@@ -27,28 +27,31 @@ def fingers_up(hand):
     return up
 
 # Take the list of raised fingers and return the gesture's name
+# Take the list of raised fingers and return the matching emoji
 def gesture_name(up):
     # Only the thumb is up
     if up == ["thumb"]:
-        return "thumbs up"
+        return "👍"
 
-    # Only the index and middle fingers are up
+    # Index and middle are up
     if up == ["index", "middle"]:
-        return "peace"
+        return "✌️"
 
-    # Only if the middle finger is up on its own
+    # Only the middle finger is up
     if up == ["middle"]:
-        return "fuck you"
+        return "🖕"
 
-    # if its pointing with the index finger
+    # Only the index finger is up
     if up == ["index"]:
-        return "pointing"
+        return "☝️"
 
-    if up == ["thumb","index", "middle", "ring", "little" ]:
-        return "palm"
+    # All five are up
+    if up == ["thumb", "index", "middle", "ring", "little"]:
+        return "✋"
 
+    # No fingers are up
     if up == []:
-        return "fist"
+        return "✊"
 
     # Nothing matched, so return empty text
     return ""
